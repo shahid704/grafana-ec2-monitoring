@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s       # How often Prometheus collects metrics (every 15 seconds)
+  evaluation_interval: 15s   # How often Prometheus evaluates alert rules
+
+scrape_configs:
+
+  # Prometheus monitors itself — lets you see Prometheus's own health
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Node Exporter — this is where your server metrics come from
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['localhost:9100']
